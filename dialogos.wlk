@@ -73,6 +73,12 @@ const dialogoFinalMuerto = new CartelConFinal(
     posicion = game.at(9,12)
 )
 
+const dialogoPueblo = new CartelSecuencia(
+    imagenes = ["dialogo_pueblo1.png", "dialogo_pueblo2.png", "dialogo_pueblo3.png"],
+    posicion = game.at(9,12)
+
+)
+
 const cartelTablas = new CartelSecuencia(
     imagenes = ["dialogo_tablas1.png", "dialogo_tablas2.png"],
     posicion = game.at(9,12)
@@ -148,6 +154,9 @@ object gestorDialogos {
     method puedeMostrarCuerda() = !juego.existeLlave(llavePelado)
     method puedeMostrarDobleLlave() =
         !juego.existeLlave(llavePreEnano1) || !juego.existeLlave(llavePreEnano2)
+    method puedeMostrarPueblo() = !juego.existeLlave(llaveIglesia)
+
+    method mostrarPueblo() { if (self.puedeMostrarPueblo()) self.mostrar(dialogoPueblo) }
 
     method mostrarCuerda() { if (self.puedeMostrarCuerda()) self.mostrar(cartelCuerda) }
     method mostrarDobleLlave() { if (self.puedeMostrarDobleLlave()) self.mostrar(cartelDobleLlave) }
@@ -169,11 +178,14 @@ object gestorDialogos {
 
     method mostrarSecuencia(cartel) { self.mostrar(cartel) }
 
-    method actualizar() {
-        if (dialogoActual == cartelDobleLlave && !self.puedeMostrarDobleLlave()) {
-            self.cerrarDialogo()
-        }
+   method actualizar() {
+    if (dialogoActual == cartelDobleLlave && !self.puedeMostrarDobleLlave()) {
+        self.cerrarDialogo()
     }
+    if (dialogoActual == dialogoPueblo && !self.puedeMostrarPueblo()) {
+        self.cerrarDialogo()
+    }
+}
 
     method alCerrar(natural) {}
 

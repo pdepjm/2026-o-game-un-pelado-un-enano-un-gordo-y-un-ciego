@@ -148,7 +148,7 @@ const bitacoraVerde = new Bitacora(salaDondeAparece = salaVerde, posicion = game
 const bitacoraRoja = new Bitacora(salaDondeAparece = salaRoja, posicion = game.at(15,11), dialogoFijo = lore2)
 const bitacoraAzul = new Bitacora(salaDondeAparece = salaAzul, posicion = game.at(15,11), dialogoFijo = lore3)
 const bitacoraAmarilla = new Bitacora(salaDondeAparece = pasilloSurEste, posicion = game.at(15,11), dialogoFijo = lore4)
-const tablas = new Bote(posicion = game.at(18, 3), dialogoFijo =  cartelTablas, llave = llaveTablas)
+const tablas = new Bote(posicion = game.at(18, 4), dialogoFijo =  cartelTablas, llave = llaveTablas)
 object gestorNpcs {
     const npcs = [luisito, ashley, palancas, moto, pregordo, bitacoraVerde, 
     bitacoraRoja, bitacoraAzul, bitacoraAmarilla]

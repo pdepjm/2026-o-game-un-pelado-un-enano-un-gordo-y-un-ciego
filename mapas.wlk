@@ -282,8 +282,10 @@ method entrarA(destino, puerta) {
     salaActual.jefe().aparecer()
 
     if (salaActual == iglesia) gestorDialogos.mostrarCuerda()
-    if (salaActual == lobbyCastillo) gestorDialogos.mostrarDobleLlave()   // como era originalmente
+    if (salaActual == lobbyCastillo) gestorDialogos.mostrarDobleLlave()
+    if (salaActual == pueblo) gestorDialogos.mostrarPueblo()  
     if (salaActual == salaFinal) gestorDialogos.mostrar(dialogoFinal)
+    
 
     if (salaActual.zombisAleatorios()) spawner.crearZombiesAleatorios()
     if (salaActual.rapidinesAleatorios()) spawner.crearRapidinesAleatorios()
